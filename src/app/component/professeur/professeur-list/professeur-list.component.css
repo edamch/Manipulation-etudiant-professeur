@@ -1,0 +1,64 @@
+table.mat-elevation-z4 {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  font-family: Roboto, sans-serif;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+
+}
+th {
+  background-color: #3b2cdf; /* Bleu Material */
+  color: #ffffff;              /* Texte blanc */       /* Plus gras pour la lisibilité */
+  font-weight: 300;          /* Plus gras pour la lisibilité */
+  padding: 14px 12px;        /* Plus d'espace autour du texte */
+  font-size: 15px;            /* Taille un peu plus grande */
+  text-align: left;
+  letter-spacing: 0.5px;   
+  text-align: center;  /* Espacement entre les lettres */
+}
+td {
+  padding: 10px;
+  border-bottom: 1px solid #978c8c;
+  font-size: 14px;
+  text-align: center;
+  background-color: #f3efef;
+    border-right: #dfdbdb 1px solid;
+}
+
+tr:hover {
+  background-color: #e0e0e0;
+}
+
+button.mat-raised-button {
+  margin-right: 5px;
+  font-size: 13px;
+  text-transform: none;
+}
+
+.header-section {
+  margin-bottom: 10px;
+}
+.header-section h1 {
+  font-size: 24px;
+  color: #1063b7;
+  margin-bottom: 20px;
+  margin-top: 20px;
+  text-align: center;
+}
+.btn-edit {
+  background-color: #28922d;
+  color: white;
+}
+.btn-edit:hover {
+  background-color: #1b5e20;
+}
+.btn-delete {
+  background-color: #d12a2a;   /* Rouge foncé */
+  color: white;
+}
+
+.btn-delete:hover {
+  background-color: #a40f0f;   /* Rouge très foncé */
+}

@@ -1,0 +1,49 @@
+<h2 mat-dialog-title>
+      <mat-icon color="primary" style="vertical-align: middle;">group</mat-icon>
+      Étudiants de {{ data.nom }} {{ data.prenom }}
+    </h2>
+
+    <ng-container *ngIf="data as prof">
+
+  <mat-dialog-content>
+
+    <p *ngIf="!prof.etudiants || prof.etudiants.length === 0">
+      Aucun étudiant n’est assigné à ce professeur.
+    </p>
+
+    <table *ngIf="prof.etudiants && prof.etudiants.length > 0"
+           class="nice-table mat-elevation-z2">
+
+      <thead>
+        <tr>
+          <th>Nom</th>
+          <th>Prénom</th>
+            <th>matricule</th>
+          <th></th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let e of prof.etudiants">
+          <td>{{ e.nom }}</td>
+          <td>{{ e.prenom }}</td>
+            <td>{{e.matricule}}</td>
+          <td>
+            <button mat-raised-button color="accent" (click)="goToDetails(e.id)">
+              Voir détails
+            </button>
+          </td>
+        </tr>
+      </tbody>
+
+    </table>
+
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-button mat-dialog-close color="warn">
+      Fermer
+    </button>
+  </mat-dialog-actions>
+
+</ng-container>

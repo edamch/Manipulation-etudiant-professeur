@@ -1,0 +1,39 @@
+<div class="header-section">
+  <h1>Liste des Professeurs</h1>
+</div>
+<table class="nice-table mat-elevation-z4" *ngIf="professeurs.length > 0 && !isLoading">
+  <thead>
+    <tr>
+      <th>Nom</th>
+      <th>Prénom</th>
+      <th>CID</th>
+      <th>Département</th>
+      <th>Spécialité</th>
+      <th>Nbheures</th>
+      <th>Étudiants</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let p of professeurs">
+      <td>{{ p.nom }}</td>
+      <td>{{ p.prenom }}</td>
+      <td>{{ p.cid }}</td>
+      <td>{{ p.departement }}</td>
+      <td>{{ p.specialite }}</td>
+      <td>{{ p.nbHeureCours }}</td>
+      <td>
+        <button mat-icon-button color="primary" (click)="showEtudiantDetails(p)">
+          <mat-icon>visibility</mat-icon>
+        </button>
+        <p>{{ p.etudiants?.length }}</p>
+      </td>
+      <td>
+  <button mat-raised-button class="btn-edit" [routerLink]="['/professeur/modifier', p.id]">Modifier</button>
+  <button mat-raised-button class="btn-delete" (click)="deleteP(p.id!)">Supprimer</button>
+
+
+      </td>
+    </tr>
+  </tbody>
+</table>

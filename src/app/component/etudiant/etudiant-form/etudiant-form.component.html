@@ -1,0 +1,62 @@
+<mat-card class="mt-4 mat-elevation-z4 etudiant-card">
+  <mat-card-header class="bg-primary" style="color:white;">
+    <mat-card-title>
+      <i class="bi bi-person-badge"></i>
+      {{ isEditMode ? 'Modifier' : 'Ajouter' }} un Étudiant
+    </mat-card-title>
+  </mat-card-header>
+
+  <mat-card-content>
+    <form (ngSubmit)="onSubmit()" #etudiantForm="ngForm" class="etudiant-form">
+
+      <div class="form-row">
+        <mat-form-field appearance="fill" class="form-field">
+          <mat-label>Nom</mat-label>
+          <input matInput type="text" [(ngModel)]="etudiant.nom" name="nom" [readonly]="isDetailsMode && !isEditMode" required>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="form-field">
+          <mat-label>Prénom</mat-label>
+          <input matInput type="text" [(ngModel)]="etudiant.prenom" name="prenom" [readonly]="isDetailsMode && !isEditMode" required>
+        </mat-form-field>
+      </div>
+
+      <div class="form-row">
+        <mat-form-field appearance="fill" class="form-field">
+          <mat-label>Numéro CID</mat-label>
+          <input matInput type="number" [(ngModel)]="etudiant.cid" name="cid" [readonly]="isDetailsMode && !isEditMode" required>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="form-field">
+          <mat-label>Matricule</mat-label>
+          <input matInput type="text" [(ngModel)]="etudiant.matricule" name="matricule" [readonly]="isDetailsMode && !isEditMode" required>
+        </mat-form-field>
+      </div>
+
+      <div class="form-row">
+        <mat-form-field appearance="fill" class="form-field">
+          <mat-label>Niveau</mat-label>
+          <input matInput type="number" [(ngModel)]="etudiant.niveau" name="niveau" [readonly]="isDetailsMode && !isEditMode" required>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="form-field">
+          <mat-label>Filière</mat-label>
+          <input matInput type="text" [(ngModel)]="etudiant.filiere" name="filiere" [readonly]="isDetailsMode && !isEditMode" required>
+        </mat-form-field>
+      </div>
+      <mat-form-field appearance="fill" class="full-width">
+        <mat-label>Professeur Responsable</mat-label>
+        <mat-select [(ngModel)]="selectedProfesseurId" name="professeur" [disabled]="isDetailsMode && !isEditMode"  required>
+          <mat-option *ngFor="let prof of professeurs" [value]="prof.id">
+            {{ prof.nom }} {{ prof.prenom }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+      <div class="form-actions">
+          <button mat-raised-button class="btn-edit" type="button" *ngIf="isDetailsMode && !isEditMode" (click)="enableEdit()">Modifier</button>
+        <button mat-raised-button color="primary" *ngIf="isEditMode" type="submit">Enregistrer</button>
+        <button mat-raised-button class="btn-delete" routerLink="/etudiants">Annuler</button>
+      </div>
+    </form>
+  </mat-card-content>
+</mat-card>

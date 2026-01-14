@@ -1,0 +1,50 @@
+/* Carte centrée */
+.professeur-card {
+  max-width: 600px;     /* Formulaire pas trop large */
+  margin: 40px auto;      /* Centre horizontalement + espace vertical */
+  padding: 20px;  
+  border: 1px solid #cbc8c8;        /* Optionnel : un peu d’air à l’intérieur */
+}
+
+/* Form-row pour inputs côte à côte */
+.form-row {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+    margin-bottom: 16px;
+
+}
+
+/* Les champs prennent moitié de la ligne */
+.form-field {
+  flex: 1 1 40%;
+}
+
+/* Champs full-width */
+.full-width {
+  width: 70%;
+  margin-bottom: 16px;
+}
+
+/* Boutons alignés et espacés */
+.form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+  justify-content: center; /* Centrer horizontalement les boutons */
+}
+.btn-edit {
+  background-color: #28922d;
+  color: white;
+}
+.btn-edit:hover {
+  background-color: #1b5e20;
+}
+.btn-delete {
+  background-color: #d12a2a;   /* Rouge foncé */
+  color: white;
+}
+
+.btn-delete:hover {
+  background-color: #a40f0f;   /* Rouge très foncé */
+}

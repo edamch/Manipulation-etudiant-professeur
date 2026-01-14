@@ -1,0 +1,52 @@
+.spacer {
+  flex: 1 1 auto;
+}
+
+.app-title {
+  font-size: 23px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* Barre Material */
+mat-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  flex-wrap: wrap; /* ✅ Permet aux boutons d’aller sur une nouvelle ligne */
+  gap: 10px;        /* espace entre les boutons */
+  background-color: #0e68b1; /* couleur personnalisée */
+  color: white;
+  padding: 16px 24px; /* 🔹 augmente le padding vertical et horizontal */
+  min-height: 110px;  
+}
+
+/* Boutons Material */
+a[mat-button] {
+  color: white !important;
+}
+a.mat-icon {
+  vertical-align: middle;
+  margin-right: 6px;
+  font-size: 18px;
+}
+
+/* Titre et boutons espacés sur petits écrans */
+@media (max-width: 768px) {
+  .app-title {
+    font-size: 19px;
+    width: 100%;
+    margin-bottom: 4px;
+    text-align: center;
+    min-height: auto;
+  }
+
+  mat-toolbar {
+    justify-content: center;
+  }
+
+  a[mat-button] {
+    font-size: 16px;
+  }
+}
