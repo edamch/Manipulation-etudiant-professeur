@@ -1,0 +1,48 @@
+<div class="auth-wrapper">
+  <mat-card class="auth-card">
+    <mat-card-header>
+      <mat-card-title>Créer un compte</mat-card-title>
+      <mat-card-subtitle>Inscription à la plateforme</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form (ngSubmit)="onSignup()" class="auth-form">
+
+        <mat-form-field appearance="outline">
+          <mat-label>Email professionnel</mat-label>
+          <mat-icon matPrefix>email</mat-icon>
+          <input matInput type="email" [(ngModel)]="email" name="email" required>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Mot de passe</mat-label>
+          <mat-icon matPrefix>lock</mat-icon>
+          <input matInput type="password" [(ngModel)]="password" name="password" required>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Rôle</mat-label>
+          <mat-icon matPrefix>badge</mat-icon>
+          <mat-select [(ngModel)]="role" name="role" required>
+            <mat-option value="ETUDIANT">Étudiant</mat-option>
+            <mat-option value="PROFESSEUR">Professeur</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <button
+          mat-raised-button
+          color="primary"
+          class="submit-btn"
+          [disabled]="!email || !password || !role">
+          Créer le compte
+        </button>
+
+      </form>
+    </mat-card-content>
+
+    <mat-card-actions class="auth-footer">
+      <span>Déjà inscrit ?</span>
+      <a routerLink="/login">Se connecter</a>
+    </mat-card-actions>
+  </mat-card>
+</div>

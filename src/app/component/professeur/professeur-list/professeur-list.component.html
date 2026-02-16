@@ -1,39 +1,80 @@
 <div class="header-section">
   <h1>Liste des Professeurs</h1>
 </div>
-<table class="nice-table mat-elevation-z4" *ngIf="professeurs.length > 0 && !isLoading">
-  <thead>
-    <tr>
-      <th>Nom</th>
-      <th>Prénom</th>
-      <th>CID</th>
-      <th>Département</th>
-      <th>Spécialité</th>
-      <th>Nbheures</th>
-      <th>Étudiants</th>
-      <th>Actions</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr *ngFor="let p of professeurs">
-      <td>{{ p.nom }}</td>
-      <td>{{ p.prenom }}</td>
-      <td>{{ p.cid }}</td>
-      <td>{{ p.departement }}</td>
-      <td>{{ p.specialite }}</td>
-      <td>{{ p.nbHeureCours }}</td>
-      <td>
-        <button mat-icon-button color="primary" (click)="showEtudiantDetails(p)">
-          <mat-icon>visibility</mat-icon>
-        </button>
-        <p>{{ p.etudiants?.length }}</p>
-      </td>
-      <td>
-  <button mat-raised-button class="btn-edit" [routerLink]="['/professeur/modifier', p.id]">Modifier</button>
-  <button mat-raised-button class="btn-delete" (click)="deleteP(p.id!)">Supprimer</button>
 
+<div class="table-container" *ngIf="professeurs.length > 0 && !isLoading">
 
-      </td>
-    </tr>
-  </tbody>
+<table mat-table [dataSource]="professeurs" class="mat-elevation-z4 custom-table">
+
+  <!-- Nom -->
+  <ng-container matColumnDef="nom">
+    <th mat-header-cell *matHeaderCellDef>Nom</th>
+    <td mat-cell *matCellDef="let p">{{ p.nom }}</td>
+  </ng-container>
+
+  <!-- Prénom -->
+  <ng-container matColumnDef="prenom">
+    <th mat-header-cell *matHeaderCellDef>Prénom</th>
+    <td mat-cell *matCellDef="let p">{{ p.prenom }}</td>
+  </ng-container>
+
+  <!-- CID -->
+  <ng-container matColumnDef="cid">
+    <th mat-header-cell *matHeaderCellDef>CIN</th>
+    <td mat-cell *matCellDef="let p">{{ p.cid }}</td>
+  </ng-container>
+
+  <!-- Département -->
+  <ng-container matColumnDef="departement">
+    <th mat-header-cell *matHeaderCellDef>Département</th>
+    <td mat-cell *matCellDef="let p">{{ p.departement }}</td>
+  </ng-container>
+
+  <!-- Spécialité -->
+  <ng-container matColumnDef="specialite">
+    <th mat-header-cell *matHeaderCellDef>Spécialité</th>
+    <td mat-cell *matCellDef="let p">{{ p.specialite }}</td>
+  </ng-container>
+
+  <!-- Nb Heures -->
+  <ng-container matColumnDef="nbHeureCours">
+    <th mat-header-cell *matHeaderCellDef>Nb Heures</th>
+    <td mat-cell *matCellDef="let p">{{ p.nbHeureCours }}</td>
+  </ng-container>
+
+  <!-- Étudiants -->
+  <ng-container matColumnDef="etudiants">
+    <th mat-header-cell *matHeaderCellDef>Étudiants</th>
+    <td mat-cell *matCellDef="let p">
+      <button mat-icon-button color="primary" (click)="showEtudiantDetails(p)">
+        <span class="count">{{ p.etudiants?.length || 0 }}</span>
+        <mat-icon>visibility</mat-icon>
+      </button>
+    </td>
+  </ng-container>
+
+  <!-- Actions -->
+  <ng-container matColumnDef="actions" *ngIf="isAdmin">
+    <th mat-header-cell *matHeaderCellDef>Actions</th>
+    <td mat-cell *matCellDef="let p">
+      <button mat-icon-button color="primary" [routerLink]="['/professeur/modifier', p.id]">
+        <mat-icon>edit</mat-icon>
+      </button>
+
+      <button mat-icon-button color="warn" (click)="deleteP(p.id!)">
+        <mat-icon>delete</mat-icon>
+      </button>
+    </td>
+  </ng-container>
+
+  <!-- Header & Rows -->
+  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+  <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+
 </table>
+
+</div>
+
+<div class="empty-state" *ngIf="professeurs.length === 0 && !isLoading">
+  Aucun professeur trouvé.
+</div>

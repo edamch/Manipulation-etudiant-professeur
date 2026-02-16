@@ -14,7 +14,7 @@ export class EtudiantService {
     getEtudiantById(id:number):Observable<Etudiant> {
         return this.http.get<Etudiant>(`${this.apiUrl}/${id}`);
     }
-    createEtudiant(etudiant: Etudiant, professeurId: number): Observable<Etudiant> {
+    createEtudiant(etudiant: Etudiant, professeurId: number | undefined): Observable<Etudiant> {
     return this.http.post<Etudiant>(`${this.apiUrl}/createEtudiant?professeurId=${professeurId}`,{...etudiant, type: "etudiant"});
   }
 

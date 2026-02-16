@@ -1,32 +1,111 @@
-<mat-toolbar color="tertiary" class="mat-elevation-z4">
-  <span class="app-title" routerLink="/" style="cursor: pointer;">
-    Gestion des Étudiants et Professeurs
-  </span>
+<ng-container *ngIf="isLoggedIn">
 
-  <span class="spacer"></span>
+  <mat-toolbar color="primary" class="top-toolbar">
+    <span class="app-title" routerLink="/" style="cursor:pointer">
+      Gestion Étudiants & Professeurs
+    </span>
 
-  <a mat-button routerLink="/etudiants" routerLinkActive="active-link">
-    <mat-icon>school</mat-icon>
-    Liste Étudiants
-  </a>
+    <span class="spacer"></span>
 
-  <a mat-button routerLink="/etudiant/ajouter" routerLinkActive="active-link">
-    <mat-icon>person_add</mat-icon>
-     Étudiant
-  </a>
+    <button mat-button [matMenuTriggerFor]="userMenu">
+  <mat-icon>account_circle</mat-icon>
+  {{ role }}
+</button>
 
-  <a mat-button routerLink="/professeurs" routerLinkActive="active-link">
-    <mat-icon>groups</mat-icon>
-    Liste Professeurs
-  </a>
+<mat-menu #userMenu="matMenu">
 
-  <a mat-button routerLink="/professeur/ajouter" routerLinkActive="active-link">
-    <mat-icon>person_add_alt</mat-icon>
-     Professeur
-  </a>
-</mat-toolbar>
+  <button mat-menu-item *ngIf="role === 'ETUDIANT'" 
+          [routerLink]="['/etudiant/modifier', personneId]">
+    <mat-icon>person</mat-icon>
+    <span>Mon profil</span>
+  </button>
+
+  <button mat-menu-item *ngIf="role === 'PROFESSEUR'" 
+          [routerLink]="['/professeur/modifier', personneId]">
+    <mat-icon>person</mat-icon>
+    <span>Mon profil</span>
+  </button>
+
+  <ng-container *ngIf="role === 'ADMIN'">
+    <button mat-menu-item disabled>
+      <mat-icon>admin_panel_settings</mat-icon>
+      <span>Administrateur</span>
+    </button>
+  </ng-container>
+
+  <mat-divider></mat-divider>
+
+  <button mat-menu-item (click)="logout()">
+    <mat-icon>logout</mat-icon>
+    <span>Logout</span>
+  </button>
+
+</mat-menu>
+
+  </mat-toolbar>
+
+  <mat-sidenav-container class="layout-container">
+
+    <mat-sidenav mode="side" opened class="side-nav">
 
 
-<router-outlet></router-outlet>
+      <ng-container *ngIf="role === 'ADMIN'">
+        <a mat-list-item routerLink="/etudiants">
+          <mat-icon>school</mat-icon>
+          <span>Étudiants</span>
+        </a>
+        <a mat-list-item routerLink="/etudiant/ajouter">
+          <mat-icon>person_add</mat-icon>
+          <span>Ajouter Étudiant</span>
+        </a>
+        <a mat-list-item routerLink="/professeurs">
+          <mat-icon>groups</mat-icon>
+          <span>Professeurs</span>
+        </a>
+        <a mat-list-item routerLink="/professeur/ajouter">
+          <mat-icon>person_add_alt</mat-icon>
+          <span>Ajouter Professeur</span>
+        </a>
+      </ng-container>
 
 
+      <ng-container *ngIf="role === 'ETUDIANT'">
+        <a mat-list-item routerLink="/etudiants">
+          <mat-icon>school</mat-icon>
+          <span>Étudiants</span>
+        </a>
+      
+        <a mat-list-item routerLink="/professeurs">
+          <mat-icon>groups</mat-icon>
+          <span>Professeurs</span>
+        </a>
+      </ng-container>
+
+
+
+      <ng-container *ngIf="role === 'PROFESSEUR'">
+        <a mat-list-item routerLink="/professeurs">
+          <mat-icon>groups</mat-icon>
+          <span>Professeurs</span>
+        </a>
+        <a mat-list-item [routerLink]="['/etudiants']" [queryParams]="{ mine: true }">
+          <mat-icon>school</mat-icon>
+          <span>Mes Étudiants</span>
+        </a>
+      </ng-container>
+
+    </mat-sidenav>
+
+    <mat-sidenav-content class="content">
+
+      <router-outlet></router-outlet>
+    </mat-sidenav-content>
+
+  </mat-sidenav-container>
+
+</ng-container>
+
+
+<ng-container *ngIf="!isLoggedIn">
+  <router-outlet></router-outlet>
+</ng-container>

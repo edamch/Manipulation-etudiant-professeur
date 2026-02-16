@@ -50,3 +50,27 @@ a.mat-icon {
     font-size: 16px;
   }
 }
+.layout-container {
+  height: calc(100vh - 64px);
+}
+
+.side-nav {
+  width: 240px;
+  padding-top: 16px;
+  background: #4e8bc1;
+}
+
+.side-nav a {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-weight: 500;
+  margin-bottom: 20px;
+  color: #062c4c;
+ 
+}
+
+.content {
+  background: #f9fafb;
+  min-height: 100%;
+}

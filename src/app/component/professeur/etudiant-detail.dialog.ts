@@ -6,55 +6,68 @@ import { Router, RouterModule } from '@angular/router';
 import { Etudiant } from '../../modele/etudiant.modele';
 import { Professeur } from '../../modele/professeur.modele';
 import { MatIconModule } from '@angular/material/icon';
+import { AuthService } from '../../auth/auth.service';
+import { MatTableModule } from '@angular/material/table';
 
 @Component({
   selector: 'app-etudiants-prof-dialog',
   standalone: true,
-  imports: [CommonModule, MatDialogModule, MatButtonModule, RouterModule, MatIconModule],
+  imports: [CommonModule, MatDialogModule, MatButtonModule, RouterModule, MatIconModule,MatTableModule],
   templateUrl: 'etudiant-detail.dialog.html',
   styles: [`
-    h2 {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 10px;
-    }
-    th {
-  background-color: #3b2cdf;; /* Bleu Material */
-  color: #f0eeee;              /* Texte blanc */       /* Plus gras pour la lisibilité */
-  font-weight: 300;          /* Plus gras pour la lisibilité */
-  padding: 14px 12px;        /* Plus d'espace autour du texte */
-  font-size: 15px;            /* Taille un peu plus grande */
-  text-align: left;
-  letter-spacing: 0.5px;   
-  text-align: center;  /* Espacement entre les lettres */
+   .dialog-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
 }
-    td {
-  padding: 10px;
-  border-bottom: 1px solid #978c8c;
-  font-size: 14px;
+
+.custom-table {
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.mat-mdc-header-row {
+  background: #3c5fa0;
+}
+
+.mat-mdc-header-cell {
+text-align: center;
+  color: white;
+  font-weight: 600;
+}
+
+.mat-mdc-row:nth-child(even) {
+  background: #f8fafc;
+}
+
+.mat-mdc-cell {
+text-align: center;
+  padding: 12px;
+}
+
+.empty {
   text-align: center;
-  background-color: #f3efef;
-  color: #625d5d;
+  padding: 20px;
+  color: #64748b;
 }
-    .no-student {
-      padding: 10px;
-      text-align: center;
-      color: #555;
-    }
+
   `]
 })
 export class EtudiantsProfDialog {
+   isAdmin = false;
   constructor(
   @Inject(MAT_DIALOG_DATA) public data: Professeur & { etudiants?: Etudiant[] },
   private dialogRef: MatDialogRef<EtudiantsProfDialog>,
-  private router: Router
-) {}
+  private router: Router,
+  private auth: AuthService
+) {
+  if(this.auth.getRole()==='ADMIN'){
+    this.isAdmin=true;
+  }
+}
+
   goToDetails(etudiantId: number | undefined){
     if (!etudiantId) return;
   this.dialogRef.close();

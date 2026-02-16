@@ -1,55 +1,81 @@
+<div class="page-container">
+  <mat-card class="form-card mat-elevation-z8">
 
-<mat-card class="mt-4 mat-elevation-z4 professeur-card">
-  <mat-card-header class="bg-primary" style="color:white;">
-    <mat-card-title>
-      <i class="bi bi-person-badge"></i>
-      {{ isEditMode ? 'Modifier' : 'Ajouter' }} un Professeur
-    </mat-card-title>
-  </mat-card-header>
+    <mat-card-header class="card-header">
+      <mat-card-title>Formulaire Professeur</mat-card-title>
+    </mat-card-header>
 
-  <mat-card-content>
-    <form (ngSubmit)="onSubmit()" #professeurForm="ngForm" class="professeur-form">
-      <div class="form-row">
-        <mat-form-field appearance="fill" class="form-field">
-          <mat-label>Nom</mat-label>
-          <input matInput type="text" [(ngModel)]="professeur.nom" name="nom"  required>
-        </mat-form-field>
+    <mat-divider></mat-divider>
 
-        <mat-form-field appearance="fill" class="form-field">
-          <mat-label>Prénom</mat-label>
-          <input matInput type="text" [(ngModel)]="professeur.prenom" name="prenom" required>
-        </mat-form-field>
-      </div>
-      <div class="form-row">
-        <mat-form-field appearance="fill" class="form-field">
-          <mat-label>Numéro CID</mat-label>
-          <input matInput type="number" [(ngModel)]="professeur.cid" name="cid" required>
-        </mat-form-field>
+    <mat-card-content>
+      <form (ngSubmit)="onSubmit()" #professeurForm="ngForm">
 
-        <mat-form-field appearance="fill" class="form-field">
-          <mat-label>departement</mat-label>
-          <input matInput type="text" [(ngModel)]="professeur.departement" name="departement" required>
-        </mat-form-field>
-      </div>
-      <div class="form-row">
-        <mat-form-field appearance="fill" class="form-field">
-          <mat-label>specialité</mat-label>
-          <input matInput type="number" [(ngModel)]="professeur.specialite" name="specialite" required>
-        </mat-form-field>
+        <h3 class="section-title">Informations personnelles</h3>
 
-        <mat-form-field appearance="fill" class="form-field">
-          <mat-label>Nombre d'heures cours</mat-label>
-          <input matInput type="text" [(ngModel)]="professeur.nbHeureCours" name="NbHeuresCours" required>
-        </mat-form-field>
-      </div>
+        <div class="grid">
+          <mat-form-field appearance="outline">
+            <mat-label>Nom</mat-label>
+            <input matInput [(ngModel)]="professeur.nom" name="nom"
+                   [readonly]="!isEditMode" required>
+          </mat-form-field>
 
-      <div class="form-actions">
-        <button mat-raised-button color="primary" type="submit" [disabled]="!professeurForm.form.valid">
-          {{ isEditMode ? 'Modifier' : 'Enregistrer' }}
-        </button>
-        <button mat-raised-button class="btn-delete" routerLink="/professeurs">Annuler</button>
-      </div>
+          <mat-form-field appearance="outline">
+            <mat-label>Prénom</mat-label>
+            <input matInput [(ngModel)]="professeur.prenom" name="prenom"
+                   [readonly]="!isEditMode" required>
+          </mat-form-field>
 
-    </form>
-  </mat-card-content>
-</mat-card>
+          <mat-form-field appearance="outline">
+            <mat-label>CIN</mat-label>
+            <input matInput type="number" [(ngModel)]="professeur.cid" name="cid"
+                   [readonly]="!isEditMode" required>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Département</mat-label>
+            <input matInput [(ngModel)]="professeur.departement" name="departement"
+                   [readonly]="!isEditMode" required>
+          </mat-form-field>
+        </div>
+
+
+        <div class="grid">
+          <mat-form-field appearance="outline">
+            <mat-label>Spécialité</mat-label>
+            <input matInput [(ngModel)]="professeur.specialite" name="specialite"
+                   [readonly]="!isEditMode" required>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Heures de cours</mat-label>
+            <input matInput type="number" [(ngModel)]="professeur.nbHeureCours"
+                   name="nbHeureCours" [readonly]="!isEditMode" required>
+          </mat-form-field>
+        </div>
+
+        <div class="actions">
+          <button mat-stroked-button color="primary"
+                  type="button"
+                  *ngIf="!isEditMode"
+                  (click)="enableEdit()">
+            <mat-icon>edit</mat-icon> Modifier
+          </button>
+
+          <button mat-flat-button color="primary"
+                  type="submit"
+                  [disabled]="!professeurForm.valid">
+            <mat-icon>save</mat-icon> Enregistrer
+          </button>
+
+          <button mat-stroked-button color="warn"
+                  type="button"
+                  *ngIf="isEditMode"
+                  (click)="resetForm()">
+            <mat-icon>undo</mat-icon> Réinitialiser
+          </button>
+        </div>
+
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

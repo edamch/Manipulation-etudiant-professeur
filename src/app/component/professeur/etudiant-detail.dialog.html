@@ -1,49 +1,58 @@
-<h2 mat-dialog-title>
-      <mat-icon color="primary" style="vertical-align: middle;">group</mat-icon>
-      Étudiants de {{ data.nom }} {{ data.prenom }}
-    </h2>
+<h2 mat-dialog-title class="dialog-title">
+  <mat-icon color="primary">group</mat-icon>
+  Étudiants de {{ data.nom }} {{ data.prenom }}
+</h2>
 
-    <ng-container *ngIf="data as prof">
+<mat-dialog-content>
 
-  <mat-dialog-content>
+  <p *ngIf="!data.etudiants || data.etudiants.length === 0" class="empty">
+    Aucun étudiant n’est assigné à ce professeur.
+  </p>
 
-    <p *ngIf="!prof.etudiants || prof.etudiants.length === 0">
-      Aucun étudiant n’est assigné à ce professeur.
-    </p>
+  <table mat-table
+         [dataSource]="data.etudiants ?? []"
+         class="mat-elevation-z2 custom-table"
+         *ngIf="data.etudiants?.length">
 
-    <table *ngIf="prof.etudiants && prof.etudiants.length > 0"
-           class="nice-table mat-elevation-z2">
+    <!-- Nom -->
+    <ng-container matColumnDef="nom">
+      <th mat-header-cell *matHeaderCellDef>Nom</th>
+      <td mat-cell *matCellDef="let e">{{ e.nom }}</td>
+    </ng-container>
 
-      <thead>
-        <tr>
-          <th>Nom</th>
-          <th>Prénom</th>
-            <th>matricule</th>
-          <th></th>
-        </tr>
-      </thead>
+    <!-- Prénom -->
+    <ng-container matColumnDef="prenom">
+      <th mat-header-cell *matHeaderCellDef>Prénom</th>
+      <td mat-cell *matCellDef="let e">{{ e.prenom }}</td>
+    </ng-container>
 
-      <tbody>
-        <tr *ngFor="let e of prof.etudiants">
-          <td>{{ e.nom }}</td>
-          <td>{{ e.prenom }}</td>
-            <td>{{e.matricule}}</td>
-          <td>
-            <button mat-raised-button color="accent" (click)="goToDetails(e.id)">
-              Voir détails
-            </button>
-          </td>
-        </tr>
-      </tbody>
+    <!-- Matricule -->
+    <ng-container matColumnDef="matricule">
+      <th mat-header-cell *matHeaderCellDef>Matricule</th>
+      <td mat-cell *matCellDef="let e">{{ e.matricule }}</td>
+    </ng-container>
 
-    </table>
+    <!-- Détails -->
+    <ng-container matColumnDef="details" >
+      <ng-container  >
+      <th mat-header-cell *matHeaderCellDef></th>
+      <td mat-cell *matCellDef="let e">
+        <button mat-raised-button color="accent" (click)="goToDetails(e.id)" *ngIf="isAdmin" >
+          Voir détails
+        </button>
+      </td>
+      </ng-container>
+    </ng-container>
 
-  </mat-dialog-content>
+    <tr mat-header-row *matHeaderRowDef="['nom','prenom','matricule','details']"></tr>
+    <tr mat-row *matRowDef="let row; columns: ['nom','prenom','matricule','details']"></tr>
 
-  <mat-dialog-actions align="end">
-    <button mat-button mat-dialog-close color="warn">
-      Fermer
-    </button>
-  </mat-dialog-actions>
+  </table>
 
-</ng-container>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-raised-button color="warn" mat-dialog-close>
+    Fermer
+  </button>
+</mat-dialog-actions>

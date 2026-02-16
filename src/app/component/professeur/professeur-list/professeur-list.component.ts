@@ -10,6 +10,8 @@ import { ProfesseurService } from '../../../service/professeur.service';
 import { EtudiantService } from '../../../service/etudiant.service';
 import { forkJoin } from 'rxjs';
 import { EtudiantsProfDialog } from '../etudiant-detail.dialog';
+import { AuthService } from '../../../auth/auth.service';
+import { MatTableModule } from '@angular/material/table';
 @Component({
   selector: 'app-professeur-list',
   standalone: true,
@@ -21,17 +23,31 @@ import { EtudiantsProfDialog } from '../etudiant-detail.dialog';
     MatIconModule,
     MatButtonModule,
     MatDialogModule,
+    MatTableModule
   ],
 })
 export class ProfesseurListComponent implements OnInit {
 professeurs: (Professeur & { showEtudiants?: boolean })[] = [];
   etudiants: Etudiant[] = [];
   isLoading = true;
+  isReadOnly = true;
+  isAdmin = false;
+  displayedColumns: string[] = [
+  'nom',
+  'prenom',
+  'cid',
+  'departement',
+  'specialite',
+  'nbHeureCours',
+  'etudiants'
+];
+
   constructor(
     private professeurService: ProfesseurService,
     private etudiantService: EtudiantService,
     private cdr: ChangeDetectorRef,
-    private dialog: MatDialog
+    private dialog: MatDialog,
+    private auth: AuthService
   ) {}
 
   ngOnInit(): void {
@@ -46,6 +62,10 @@ professeurs: (Professeur & { showEtudiants?: boolean })[] = [];
         this.etudiants = etudiants;
         this.assignEtudiantsToProfesseurs();
         this.isLoading = false;
+        if (this.auth.getRole() === 'ADMIN') {
+            this.isAdmin = true;
+        }
+        
         this.cdr.detectChanges();
       },
       error: err => {
@@ -53,6 +73,8 @@ professeurs: (Professeur & { showEtudiants?: boolean })[] = [];
         this.isLoading = false;
       },
     });
+
+
   }
 
   assignEtudiantsToProfesseurs(): void {

@@ -1,49 +1,48 @@
-/* Carte centrée */
-.etudiant-card {
-  max-width: 600px;     /* Formulaire pas trop large */
-  margin: 40px auto;      /* Centre horizontalement + espace vertical */
-  padding: 20px;
-  border: 1px solid #cbc8c8;        /* Optionnel : un peu d’air à l’intérieur */
-}
-
-/* Form-row pour inputs côte à côte */
-.form-row {
-  display: flex;
-  gap: 20px;
-  flex-wrap: wrap;
-  margin-bottom: 16px;
-}
-
-/* Les champs prennent moitié de la ligne */
-.form-field {
-  flex: 1 1 40%;
-}
-
-/* Champs full-width */
-.full-width {
-  width: 70%;
-  margin-bottom: 16px;
-}
-
-/* Boutons alignés et espacés */
-.form-actions {
-  display: flex;
-  gap: 10px;
+.section-title {
   margin-top: 20px;
-  justify-content: center; /* Centrer horizontalement les boutons */
-}
-.btn-edit {
-  background-color: #28922d;
-  color: white;
-}
-.btn-edit:hover {
-  background-color: #1b5e20;
-}
-.btn-delete {
-  background-color: #d12a2a;   /* Rouge foncé */
-  color: white;
+  margin-bottom: 10px;
+  color: #3f51b5;
+  font-weight: 600;
 }
 
-.btn-delete:hover {
-  background-color: #a40f0f;   /* Rouge très foncé */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); 
+  gap: 16px;
+}
+
+
+.full {
+  grid-column: 1 / -1;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+.page-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px;
+  background: #f5f7fa;   
+  min-height: 100vh;
+}
+
+.form-card {
+  width: 100%;
+  max-width: 900px;
+  padding: 20px;
+  border-radius: 12px;
+   border: 1px solid #e0e0e0;
+   background: #ffffff;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+.card-header {
+  background: #3f51b5;
+  color: white;
+  padding: 16px;
+  border-radius: 12px 12px 0 0;
 }

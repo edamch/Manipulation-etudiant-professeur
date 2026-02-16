@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { Etudiant } from '../../../modele/etudiant.modele';
 import { Professeur } from '../../../modele/professeur.modele';
 import { Router, ActivatedRoute } from '@angular/router';
@@ -11,12 +11,15 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { MatSelectModule } from '@angular/material/select';
+import { AuthService } from '../../../auth/auth.service';
+import { MatIconModule } from '@angular/material/icon';
+import { MatDividerModule } from '@angular/material/divider';
 @Component({
   selector: 'app-etudiant-form',
   templateUrl: './etudiant-form.component.html',
   styleUrls: ['./etudiant-form.component.css'],
   standalone: true,      
-  imports: [FormsModule,CommonModule,MatCardModule,MatFormFieldModule,MatInputModule,MatButtonModule,MatSelectModule  ]
+  imports: [FormsModule,CommonModule,MatCardModule,MatFormFieldModule,MatInputModule,MatButtonModule,MatSelectModule,MatIconModule,MatDividerModule  ]
 })
 export class EtudiantFormComponent implements OnInit {
   etudiant: Etudiant = {
@@ -27,8 +30,10 @@ export class EtudiantFormComponent implements OnInit {
       niveau: '',
       filiere: ''
   };
+
+  originalEtudiant!: Etudiant;
   professeurs: Professeur[] = [];
-  selectedProfesseurId?: number; 
+  selectedProfesseurId?: number ; 
   isEditMode = false;
   isDetailsMode=false;
   etudiantId?: number;
@@ -37,7 +42,9 @@ export class EtudiantFormComponent implements OnInit {
     private etudiantService: EtudiantService,
     private professeurService: ProfesseurService,
     public router: Router,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private auth: AuthService,
+    private changeDetectorRef: ChangeDetectorRef
   ) {}
 
   ngOnInit(): void {
@@ -48,25 +55,36 @@ export class EtudiantFormComponent implements OnInit {
       this.isDetailsMode=true
       this.etudiantService.getEtudiantById(this.etudiantId)
         .subscribe(e => {
-          this.etudiant = e;
+          this.originalEtudiant = JSON.parse(JSON.stringify(e)); 
+        this.etudiant = { ...e };     
           this.selectedProfesseurId = e.professeur?.id;
+          setTimeout(() => {
+    this.changeDetectorRef.detectChanges();
+  });
         });
     }
   }
   enableEdit() {
   this.isEditMode = true;
+  this.isDetailsMode = false;
+  this.etudiant = { ...this.originalEtudiant };
+  this.selectedProfesseurId = this.originalEtudiant.professeur?.id;
 }
-
+  resetForm() {
+    this.etudiant = { ...this.originalEtudiant };
+    this.selectedProfesseurId = this.originalEtudiant.professeur?.id;
+  }
 
   onSubmit(): void {
     if (this.isEditMode && !this.isDetailsMode && this.etudiantId) {
       this.etudiantService.updateEtudiant(this.etudiantId, this.etudiant,this.selectedProfesseurId!)
         .subscribe(() => this.router.navigate(['/etudiants']));
     } else {
-      if (this.selectedProfesseurId !== undefined) {
-        this.etudiantService.createEtudiant(this.etudiant, this.selectedProfesseurId)
-          .subscribe(() => this.router.navigate(['/etudiants']));
+      this.etudiantService.createEtudiant(this.etudiant,this.selectedProfesseurId).subscribe(res => {
+   this.auth.setPersonneId(res.id);
+   this.router.navigate(['/etudiant/modifier', res.id]);
+});
       }
     }
   }
-}
+
